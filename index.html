@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>TN Engineering Recommender</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>TN Engineering Recommender</h1>
+    <div class="lang-toggle">
+      <label><input type="checkbox" id="langToggle"> தமிழ்</label>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2 data-i18n="studentProfile">Student Profile</h2>
+      <form id="profileForm">
+        <div class="grid">
+          <label>
+            <span data-i18n="cutoff">Cutoff</span>
+            <input type="number" step="0.5" min="0" max="200" name="cutoff" required>
+          </label>
+          <label>
+            <span data-i18n="category">Category</span>
+            <select name="category" id="category"></select>
+          </label>
+          <label>
+            <span data-i18n="district">District</span>
+            <select name="district" id="district"></select>
+          </label>
+          <label>
+            <span data-i18n="budget">Annual Budget (₹)</span>
+            <input type="number" min="0" name="budget" required>
+          </label>
+          <label>
+            <span data-i18n="preferredBranches">Preferred Branches</span>
+            <select multiple name="preferred_branches" id="branches"></select>
+            <small data-i18n="multiSelectHint">Hold Ctrl/Cmd to select multiple</small>
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" name="need_hostel">
+            <span data-i18n="needHostel">Need Hostel</span>
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" name="first_gen">
+            <span data-i18n="firstGen">First-generation learner</span>
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" name="rural_background">
+            <span data-i18n="ruralBackground">Rural background</span>
+          </label>
+        </div>
+
+        <details>
+          <summary data-i18n="weights">Weights (Advanced)</summary>
+          <div id="weights" class="weights"></div>
+        </details>
+
+        <button type="submit" class="primary" data-i18n="getRecommendations">Get Recommendations</button>
+      </form>
+    </section>
+
+    <section id="results" class="card">
+      <h2 data-i18n="recommendations">Recommendations</h2>
+      <div id="tableContainer"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>MIT License • Demo data only</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
